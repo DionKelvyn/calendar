@@ -1,0 +1,56 @@
+<h3>🔥 Streak: {{ streak }} dias</h3>
+<h3>⏰ {{ currentTime | date:'HH:mm:ss' }}</h3>
+
+<div class="calendar">
+  <div class="header">
+    <button (click)="prevMonth()">←</button>
+    <h2>{{ monthName }} {{ currentYear }}</h2>
+    <button (click)="nextMonth()">→</button>
+  </div>
+
+  <div class="week-days">
+    <div *ngFor="let day of weekDays">{{ day }}</div>
+  </div>
+
+  <div class="days">
+    <div
+      *ngFor="let day of days"
+      class="day"
+      [class.empty]="!day"
+      [class.done]="day && isCompleted(day)"
+      [class.selected]="day && isSelected(day)"
+      (click)="day && selectDay(day)"
+    >
+      {{ day ? day.getDate() : '' }}
+    </div>
+  </div>
+</div>
+
+<!-- ROTINA DO DIA -->
+<div *ngIf="selectedDay" class="routine">
+  <h3>📅 {{ selectedDay | date:'dd/MM/yyyy' }}</h3>
+
+  <!-- 🔥 BOTÕES NOVOS -->
+  <div class="actions">
+    <button (click)="copyRoutine()">📋 Copiar</button>
+    <button (click)="pasteRoutine()">📥 Colar</button>
+  </div>
+
+  <div *ngFor="let task of getRoutine(); let i = index" class="task">
+    
+    <input [(ngModel)]="task.time" placeholder="Hora" />
+    
+    <input [(ngModel)]="task.name" placeholder="Tarefa" />
+
+    <input
+      type="checkbox"
+      [checked]="isTaskDone(task)"
+      (change)="toggleTask(task)"
+    />
+
+    <button (click)="removeTask(i)">❌</button>
+
+  </div>
+
+  <button (click)="addTask()">+ Adicionar tarefa</button>
+</div>
